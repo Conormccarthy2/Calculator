@@ -1,69 +1,50 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Home | StudySpace</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
     <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
   </head>
-  <body class="home">
-    <!-- Navigation "Flower" Button-->
-
-    <nav class="menu" aria-label="Site navigation">
+  <body>
+    <div id="calculator">
+      <input id="display" readonly />
       <button
-        id="toggle"
+        id="backspace"
         type="button"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-        aria-controls="links"
+        onclick="backspace()"
+        aria-label="Delete last entry"
       >
-        +
+        ⌫
       </button>
-
-      <div id="links" inert>
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="timer.html">Focus timer</a>
-        <a href="todo.html">To-do list</a>
-        <a href="reminders.html">Reminders</a>
-        <a href="session-history.html">Session history</a>
-        <a href="team.html">Our team</a>
-        <a href="study-tips.html">Study tips</a>
-        <a href="reviews.html">Reviews</a>
-        <a href="contact.html">Contact us</a>
+      <div id="current-ans-sum">
+        <span id="ansvalue"></span>
       </div>
-    </nav>
-
-    <main id="main" class="home-layout">
-      <header class="home-welcome">
-        <!-- Home clock -->
-        <div class="home-clock" id="home-clock" hidden>
-          <time id="home-date"></time>
-          <time id="home-time"></time>
-        </div>
-
-        <h1>Hello, <span id="display-name">there</span>!</h1>
-        <p>Welcome to StudySpace.</p>
-
-        <a class="home-focus-button" href="timer.html">
-          <span class="home-play" aria-hidden="true"></span>
-          Start a focus session
-        </a>
-      </header>
-
-      <!-- Quick links -->
-      <section
-        class="session-card home-shortcuts"
-        aria-labelledby="quick-links-heading"
-      >
-        <h2 id="quick-links-heading">What would you like to do?</h2>
-        <ul>
-          <li><a href="dashboard.html">Go to dashboard</a></li>
-          <li><a href="todo.html">Go to to-do list</a></li>
-          <li><a href="reminders.html">View reminders</a></li>
-        </ul>
-      </section>
-    </main>
+      <div id="keys">
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="appendToDisplay('%')">%</button>
+        <button onclick="appendToDisplay('^')">^</button>
+        <button onclick="appendToDisplay('/')" class="operator-btn">
+          &divide;
+        </button>
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button onclick="appendToDisplay('x')" class="operator-btn">x</button>
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button onclick="appendToDisplay('-')" class="operator-btn">-</button>
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
+        <button onclick="appendToDisplay('0')" class="zero-btn">0</button>
+        <button onclick="appendToDisplay('ANS')" class="ans-btn">ANS</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button onclick="calculate()" class="operator-btneq">=</button>
+      </div>
+    </div>
+    <script src="index.js" ;></script>
   </body>
 </html>
